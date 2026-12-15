@@ -17,6 +17,8 @@ data class FormFlowConfig(
     /** HMAC of uid computed on YOUR server. Never sign in the app. */
     val uidSignature: String? = null,
     val variant: String? = null,
+    /** The experimentId decide returned with [variant]; sent as `xp` so a test with `exposeAt` records its exposure from the step events. */
+    val experimentId: String? = null,
     val locale: String? = null,
     val hidden: Map<String, String> = emptyMap(),
     val prefill: Map<String, String> = emptyMap(),
@@ -49,6 +51,7 @@ data class FormFlowConfig(
         if (!uid.isNullOrEmpty()) q += "uid=${enc(uid)}"
         if (!uidSignature.isNullOrEmpty()) q += "uid_sig=${enc(uidSignature)}"
         if (!variant.isNullOrEmpty()) q += "variant=${enc(variant)}"
+        if (!variant.isNullOrEmpty() && !experimentId.isNullOrEmpty()) q += "xp=${enc(experimentId)}"
         if (!locale.isNullOrEmpty()) q += "lang=${enc(locale)}"
         if (includeAnswers) q += "answers=1"
         if (showClose) q += "close=1"

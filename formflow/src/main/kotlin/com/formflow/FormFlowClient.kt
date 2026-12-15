@@ -16,7 +16,7 @@ data class FormFlowDecision(
     val fromCache: Boolean = false,
 ) {
     /** Config for this decision, or null when the flow must be skipped (holdout, completed, no match). */
-    fun config(base: FormFlowConfig): FormFlowConfig? = if (show && slug != null) base.copy(slug = slug, variant = variantId ?: base.variant) else null
+    fun config(base: FormFlowConfig): FormFlowConfig? = if (show && slug != null) base.copy(slug = slug, variant = variantId ?: base.variant, experimentId = if (variantId != null) experimentId else base.experimentId) else null
 
     fun toJson(): String = JSONObject().put("show", show).put("experimentId", experimentId).put("variantId", variantId).put("formId", formId)
         .put("slug", slug).put("versionId", versionId).put("reason", reason).toString()
